@@ -1,0 +1,93 @@
+1️⃣ n_estimators
+IsolationForest(n_estimators=100)
+👉 Number of trees in the forest
+More trees → more stable results
+Default = 100
+When to change:
+Increase (200–300) → large dataset / unstable results
+Keep default → most cases
+
+2️⃣ max_samples ⭐ (VERY IMPORTANT)
+IsolationForest(max_samples=256)
+👉 Number of samples used per tree
+Options:
+Integer → exact number
+Float → percentage (e.g., 0.5 = 50%)
+"auto" → min(256, n_samples)
+🧠 Why it matters:
+Smaller sample → anomalies stand out more
+Larger sample → more accurate but slower
+🎯 Practical use:
+Large dataset → keep 256 or 512
+Small dataset → use full data
+
+3️⃣ contamination ⭐ (CRITICAL)
+IsolationForest(contamination=0.1)
+👉 Expected percentage of anomalies
+0.1 → 10% anomalies
+Default = 'auto'
+⚠️ Important:
+This directly affects final classification
+👉 Model will FORCE this proportion as anomalies
+🎯 Use carefully:
+If you know approx anomalies → set it
+If unsure → start with 'auto'
+
+4️⃣ max_features
+IsolationForest(max_features=1.0)
+👉 Number of features used per split
+1.0 → use all features
+0.5 → use 50% features randomly
+🧠 Why useful:
+Adds randomness
+Helps with high-dimensional data
+🎯 Use case:
+Many features (like 50+) → try 0.5–0.8
+Few features → keep 1.0
+
+5️⃣ bootstrap
+IsolationForest(bootstrap=True)
+👉 Whether sampling is:
+False → without replacement
+True → with replacement
+🧠 Effect:
+Adds more randomness
+Slight diversity between trees
+🎯 Usually:
+Keep False (default)
+Try True if experimenting
+
+6️⃣ random_state
+IsolationForest(random_state=42)
+👉 Controls randomness
+Same value → same results every run
+Different value → different trees
+🎯 Use:
+Debugging / reproducibility
+Very important in experiments
+
+7️⃣ n_jobs
+IsolationForest(n_jobs=-1)
+👉 Parallel processing
+-1 → use all CPU cores
+Faster training
+🎯 Use:
+Large dataset → always set -1 🚀
+
+8️⃣ warm_start
+IsolationForest(warm_start=True)
+👉 Allows adding more trees later
+Example:
+model = IsolationForest(n_estimators=100, warm_start=True)
+model.fit(X)
+
+model.set_params(n_estimators=200)
+model.fit(X)
+🧠 Why useful:
+Incremental training
+Experimenting with tree count
+🔥 Most important ones (focus here)
+If you remember only 3, remember these:
+👉 n_estimators → stability
+👉 max_samples → detection power
+👉 contamination → final decision
